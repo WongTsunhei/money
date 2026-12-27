@@ -150,6 +150,12 @@ class Transaction_Controller extends Core_Controller_Abstract
                 if ($request->post())
                 {
                     $body_data = array_merge($body_data, $_POST);
+
+                    // Keep custom amount - it's posted as amount_other
+                    if (empty($_POST['amount']))
+                    {
+                        $body_data['amount'] = $_POST['amount_other'] ?? "";
+                    }
                 }
 
                 $account_options = Account_Model::getGroupedAccounts();
