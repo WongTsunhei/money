@@ -161,6 +161,9 @@ class Transaction_Controller extends Core_Controller_Abstract
                 $image_or_file = $image ? $image : $file;
                 $dir = $image ? self::DIR_UPLOAD : self::DIR_FILE;
 
+                // Warn in the form if the image file is missing
+                $body_data['image_missing'] = ($image and !is_file($dir . $image));
+
                 $body_data['amount_options'] = [];
                 if (!empty($body_data['amount']))
                 {

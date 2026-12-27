@@ -6,6 +6,15 @@
     <input type='hidden' name='app_window' value='1'/>
 {{/app_window}}
 
+{{#image_missing}}
+{{^id}}
+    <div class='alert alert-danger'>
+        <strong>ERROR: Missing Image</strong><br>
+        <em>This transaction has not been saved yet - upload the image again, or click Apply or Save to save anyway</em>
+    </div>
+{{/id}}
+{{/image_missing}}
+
 {{#are_duplicates}}
     <input type='hidden' name='ignore_duplicates' value='1'/>
 
